@@ -69,7 +69,11 @@ function __deAiModels(key) {
       rows.push({ n: name, s: __deAiScore(name) });
     }
     rows.sort(function (a, b) { return b.s - a.s; });
-    for (i = 0; i < rows.length && list.length < 6; i++) list.push(rows[i].n);
+    var avail = {}, seen = {}, fallback = ["gemini-3.5-flash", "gemini-3.5-flash-lite", "gemini-3-flash-preview", "gemini-2.5-flash", "gemini-flash-latest", "gemini-flash-lite-latest"], j;
+    for (i = 0; i < rows.length; i++) avail[rows[i].n] = 1;
+    for (i = 0; i < rows.length && list.length < 4; i++) { list.push(rows[i].n); seen[rows[i].n] = 1; }
+    for (j = 0; j < fallback.length && list.length < 8; j++) { if (avail[fallback[j]] && !seen[fallback[j]]) { list.push(fallback[j]); seen[fallback[j]] = 1; } }
+    for (i = 0; i < rows.length && list.length < 8; i++) { if (!seen[rows[i].n]) { list.push(rows[i].n); seen[rows[i].n] = 1; } }
     if (!list.length) throw { kind: "nomodel", text: "المفتاح شغال بس مفيش موديل Gemini متاح عليه. جرّب تعمل مفتاح جديد من AI Studio." };
     var stored = __deAiModelStored(), at = list.indexOf(stored);
     if (at > 0) { list.splice(at, 1); list.unshift(stored); }
@@ -346,6 +350,7 @@ function __deTutor() {
     var p = __deAiModels(key).then(function (models) { return runChat(models, next); });
     p.catch(function (e) {
       setErr(__deAiErrText(e));
+      setMsgs(msgs); setInput(text);
       if (e && e.status === 404 && model) { __deAiDrop(__deAiK.model); setModel(""); }
     }).then(function () { setBusy(""); });
   };
