@@ -275,6 +275,8 @@ function __deTutor() {
   var sp0 = R.useState(__deAiSpeakOn()), spOn = sp0[0], setSpOn = sp0[1];
   var li0 = R.useState(false), listening = li0[0], setListening = li0[1];
   var st0 = R.useState(false), showSet = st0[0], setShowSet = st0[1];
+  var pn0 = R.useState(__deAiGet("de.ai.privacy", "0") !== "1"), showNote = pn0[0], setShowNote = pn0[1];
+  var closeNote = function () { setShowNote(false); __deAiPut("de.ai.privacy", "1"); };
   var recRef = R.useRef(null);
   var listRef = R.useRef(null);
 
@@ -455,9 +457,20 @@ function __deTutor() {
     }, l);
   });
 
+  var noteCard = showNote
+    ? R.createElement("div", { className: "de-ai-note" },
+        R.createElement("div", { className: "de-ai-note-h" }, "قبل ما تبدأ: كلامك بيروح لجوجل"),
+        R.createElement("div", { className: "de-ai-note-b" }, "اللي بتكتبه هنا، ومعاه كلماتك اللي بتتعلمها، بيتبعت لجوجل عشان تجهز الرد، ومش بيتخزن في أي مكان تاني."),
+        R.createElement("div", { className: "de-ai-note-b" }, "في النسخة المجانية من Gemini، جوجل ممكن تستخدم اللي بيتبعت والردود عشان تحسّن منتجاتها، وممكن تراجعها."),
+        R.createElement("div", { className: "de-ai-note-b" }, "عشان كده خلي التمارين خيالية: مفيش أسماء حقيقية ولا باسوردات ولا عناوين ولا مستندات خاصة."),
+        R.createElement("button", { type: "button", className: "de-ghost-btn de-ai-mini de-ai-note-ok", onClick: closeNote }, "تمام، فهمت")
+      )
+    : null;
+
   var chatBody = R.createElement(
     R.Fragment,
     null,
+    noteCard,
     R.createElement("div", { className: "de-ai-list", ref: listRef },
       msgs.length
         ? msgs.map(function (m, i) { return R.createElement(__deAiBubble, { key: i, m: m }); })
@@ -515,6 +528,7 @@ function __deTutor() {
           R.createElement("button", { type: "button", className: "de-ghost-btn de-ai-mini", onClick: function () { setSp(!spOn); } }, spOn ? "الصوت شغال" : "الصوت مقفول"),
           R.createElement("button", { type: "button", className: "de-ghost-btn de-ai-mini", onClick: repick, disabled: busy === "model" }, busy === "model" ? "بدوّر..." : "دوّر على موديل تاني"),
           R.createElement("button", { type: "button", className: "de-ghost-btn de-ai-mini", onClick: clearChat }, "امسح المحادثة"),
+          R.createElement("button", { type: "button", className: "de-ghost-btn de-ai-mini", onClick: function () { setShowNote(true); } }, "ملاحظة الخصوصية"),
           R.createElement("button", { type: "button", className: "de-ghost-btn de-ai-mini", onClick: function () { setShowSet(true); } }, "إعدادات المعلم"),
           R.createElement("button", { type: "button", className: "de-ghost-btn de-ai-mini", onClick: forgetKey }, "امسح المفتاح من التليفون")
         )
@@ -585,6 +599,10 @@ function __deAppStyle4() {
       ".de-ai-ok{font-size:15px;font-weight:700;color:var(--ds-teal);margin-top:8px}",
       ".de-ai-no{font-size:15px;font-weight:700;color:var(--ds-red);margin-top:8px}",
       ".de-ai-full{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px;font-size:16px;font-weight:600;color:var(--ds-ink)}",
+      ".de-ai-note{border:1px solid var(--ds-hairline);border-right:3px solid var(--ds-teal);border-radius:12px;padding:10px 12px;margin-bottom:10px;background:var(--ds-raised)}",
+      ".de-ai-note-h{font-size:14px;font-weight:700;color:var(--ds-teal);margin-bottom:6px}",
+      ".de-ai-note-b{font-size:13px;color:var(--ds-ink-2);line-height:1.6;margin-bottom:4px}",
+      ".de-ai-note-ok{margin-top:6px}",
       ".de-ai-foot{margin-top:14px;border-top:1px solid var(--ds-hairline);padding-top:10px}",
       ".de-ai-foot .de-ai-drill-row{margin-top:8px}"
     ].join("\n");
