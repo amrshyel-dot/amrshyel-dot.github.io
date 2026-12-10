@@ -1,7 +1,7 @@
 /* Service worker for the German-learning app (offline support).
    Cache-first with a background refresh, so the app opens with no connection
    and picks up a new upload the next time there is one. */
-var CACHE_NAME = "de-app-v1";
+var CACHE_NAME = "de-app-v2";
 var CORE = ["./", "./index.html", "./index.html.txt"];
 
 self.addEventListener("install", function (event) {
