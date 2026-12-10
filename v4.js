@@ -56,20 +56,42 @@ function __deAiScore(name) {
   if (/-tts|image|live|transcribe|embedding|audio/.test(name)) s -= 5;
   return s;
 }
-function __deAiPickModel(key) {
+var __deAiModelCache = { key: "", list: null };
+function __deAiModels(key) {
+  if (__deAiModelCache.key === key && __deAiModelCache.list && __deAiModelCache.list.length) return Promise.resolve(__deAiModelCache.list.slice());
   return __deAiFetch(__deAiHost + "/models?pageSize=200", { headers: { "x-goog-api-key": key } }).then(function (d) {
-    var ms = (d && d.models) || [], best = "", bestS = -99, i, name, methods, sc;
+    var ms = (d && d.models) || [], rows = [], i, name, methods, list = [];
     for (i = 0; i < ms.length; i++) {
       name = String(ms[i].name || "").replace(/^models\//, "");
       methods = ms[i].supportedGenerationMethods || [];
       if (!name || name.indexOf("gemini") !== 0) continue;
       if (methods.indexOf("generateContent") === -1) continue;
-      sc = __deAiScore(name);
-      if (sc > bestS) { bestS = sc; best = name; }
+      rows.push({ n: name, s: __deAiScore(name) });
     }
-    if (!best) throw { kind: "nomodel", text: "المفتاح شغال بس مفيش موديل Gemini متاح عليه. جرّب تعمل مفتاح جديد من AI Studio." };
-    return best;
+    rows.sort(function (a, b) { return b.s - a.s; });
+    for (i = 0; i < rows.length && list.length < 6; i++) list.push(rows[i].n);
+    if (!list.length) throw { kind: "nomodel", text: "المفتاح شغال بس مفيش موديل Gemini متاح عليه. جرّب تعمل مفتاح جديد من AI Studio." };
+    var stored = __deAiModelStored(), at = list.indexOf(stored);
+    if (at > 0) { list.splice(at, 1); list.unshift(stored); }
+    __deAiModelCache = { key: key, list: list };
+    return list.slice();
   });
+}
+/* a model can be busy or out of quota: fall back to the next one instead of failing the turn */
+function __deAiRun(key, models, sys, contents, asJson) {
+  var i = 0;
+  var next = function (lastErr) {
+    if (i >= models.length) return Promise.reject(lastErr || { kind: "empty", text: "مفيش موديل رد. جرّب تاني بعد شوية." });
+    var m = models[i++];
+    return __deAiGen(key, m, sys, contents, asJson).then(function (out) {
+      if (__deAiModelStored() !== m) __deAiPut(__deAiK.model, m);
+      return out;
+    }, function (e) {
+      if (e && (e.status === 404 || e.status === 429 || e.status === 500 || e.status === 503)) return next(e);
+      throw e;
+    });
+  };
+  return next(null);
 }
 
 function __deAiGen(key, model, sys, contents, asJson) {
@@ -266,15 +288,16 @@ function __deTutor() {
     var v = String(keyDraft).trim();
     if (!v || busy) return;
     setBusy("key"); setErr("");
-    __deAiPickModel(v).then(function (m) {
-      __deAiPut(__deAiK.key, v); __deAiPut(__deAiK.model, m);
-      setKey(v); setModel(m); setKeyDraft(""); setShowSet(false);
+    __deAiModels(v).then(function (list) {
+      __deAiPut(__deAiK.key, v); __deAiPut(__deAiK.model, list[0]);
+      setKey(v); setModel(list[0]); setKeyDraft(""); setShowSet(false);
     }).catch(function (e) { setErr(__deAiErrText(e)); }).then(function () { setBusy(""); });
   };
   var repick = function () {
     if (!key || busy) return;
     setBusy("model"); setErr("");
-    __deAiPickModel(key).then(function (m) { __deAiPut(__deAiK.model, m); setModel(m); })
+    __deAiModelCache = { key: "", list: null };
+    __deAiModels(key).then(function (list) { __deAiPut(__deAiK.model, list[0]); setModel(list[0]); })
       .catch(function (e) { setErr(__deAiErrText(e)); }).then(function () { setBusy(""); });
   };
   var forgetKey = function () {
@@ -285,8 +308,10 @@ function __deTutor() {
     setMsgs([]); __deAiWriteChat([]); setErr("");
   };
 
-  var runChat = function (mdl, list) {
-    return __deAiGen(key, mdl, __deAiSys(level), __deAiHistory(list, 8), true).then(function (out) {
+  var runChat = function (models, list) {
+    return __deAiRun(key, models, __deAiSys(level), __deAiHistory(list, 8), true).then(function (out) {
+      var used = __deAiModelStored();
+      if (used && used !== model) setModel(used);
       var j = __deAiJson(out);
       if (!j || !j.reply_de) throw { kind: "parse", text: "رد المعلم مش مفهوم. جرّب تاني." };
       var corr = [], mc = j.corrections || [], i, c;
@@ -318,8 +343,7 @@ function __deTutor() {
     if (!key) { setErr("محتاج تحط مفتاح Gemini الأول."); setShowSet(true); return; }
     var next = msgs.concat([{ r: "u", de: text, ar: "", corr: [], ts: Date.now() }]);
     setMsgs(next); setInput(""); setBusy("chat"); setErr("");
-    var p = model ? runChat(model, next)
-      : __deAiPickModel(key).then(function (m) { setModel(m); __deAiPut(__deAiK.model, m); return runChat(m, next); });
+    var p = __deAiModels(key).then(function (models) { return runChat(models, next); });
     p.catch(function (e) {
       setErr(__deAiErrText(e));
       if (e && e.status === 404 && model) { __deAiDrop(__deAiK.model); setModel(""); }
@@ -330,8 +354,10 @@ function __deTutor() {
     if (busy) return;
     if (!key) { setErr("محتاج مفتاح Gemini الأول."); setShowSet(true); return; }
     setBusy("drill"); setErr("");
-    var runD = function (mdl) {
-      return __deAiGen(key, mdl, __deAiDrillSys(level), [{ role: "user", parts: [{ text: "اعمل التمارين دلوقتي." }] }], true).then(function (out) {
+    var runD = function (models) {
+      return __deAiRun(key, models, __deAiDrillSys(level), [{ role: "user", parts: [{ text: "اعمل التمارين دلوقتي." }] }], true).then(function (out) {
+        var used = __deAiModelStored();
+        if (used && used !== model) setModel(used);
         var j = __deAiJson(out), items = (j && j.items) || [], clean = [], i, it;
         for (i = 0; i < items.length; i++) {
           it = items[i];
@@ -346,8 +372,7 @@ function __deTutor() {
         setDrills(d); __deAiWriteDrills(d);
       });
     };
-    var p = model ? runD(model)
-      : __deAiPickModel(key).then(function (m) { setModel(m); __deAiPut(__deAiK.model, m); return runD(m); });
+    var p = __deAiModels(key).then(function (models) { return runD(models); });
     p.catch(function (e) { setErr(__deAiErrText(e)); }).then(function () { setBusy(""); });
   };
 
