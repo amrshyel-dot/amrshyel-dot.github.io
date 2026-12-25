@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>نماذج مواقع جاهزة — ثلاثة أمثلة حقيقية</title>
+<meta name="description" content="ثلاثة نماذج مواقع عربية كاملة: مطعم، عيادة، ومتجر. كل نموذج يشتغل على الموبايل وفيه حجز أو سلة طلب.">
+<meta name="theme-color" content="#14161a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#14161a; --panel:#1b1e24; --panel2:#22262d; --ink:#f4f1ea; --body:#c3c0b8; --muted:#8d8a83;
+  --accent:#e3a23c; --line:rgba(244,241,234,.12); --radius:20px;
+  --font:"Noto Kufi Arabic",system-ui,"Segoe UI",Tahoma,sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1.8;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:8px}
+.wrap{width:100%;max-width:1080px;margin:0 auto;padding:0 18px}
+h1,h2,h3{margin:0;line-height:1.4}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.76rem;color:var(--accent);font-weight:500}
+.eyebrow::before{content:"";width:24px;height:1px;background:var(--accent)}
+
+header{padding:26px 0 10px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:.98rem}
+.brand .mark{width:32px;height:32px;border-radius:10px;background:linear-gradient(140deg,var(--accent),#c25b3a);color:#1a1408;display:grid;place-items:center;font-size:.9rem}
+.brand small{display:block;font-size:.64rem;color:var(--muted);font-weight:400}
+
+.hero{padding:26px 0 8px}
+.hero h1{font-size:clamp(1.8rem,7.5vw,3.1rem);font-weight:700;margin:12px 0 0}
+.hero h1 span{color:var(--accent)}
+.hero p{color:var(--body);max-width:52ch;margin:14px 0 0;font-size:.98rem}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.meta span{font-size:.76rem;color:var(--body);border:1px solid var(--line);border-radius:999px;padding:6px 12px;background:rgba(255,255,255,.03)}
+
+.list{display:grid;grid-template-columns:1fr;gap:18px;padding:34px 0 10px}
+.demo{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,border-color .2s,box-shadow .2s}
+.demo:hover{transform:translateY(-3px);border-color:rgba(227,162,60,.45);box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.demo figure{margin:0;position:relative;aspect-ratio:16/10;overflow:hidden;background:var(--panel2)}
+.demo figure img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.demo:hover figure img{transform:scale(1.04)}
+.demo .tag{position:absolute;inset:12px 12px auto auto;background:rgba(20,22,26,.78);backdrop-filter:blur(6px);border:1px solid var(--line);font-size:.7rem;padding:4px 10px;border-radius:999px;color:var(--ink)}
+.demo .body{padding:18px;display:flex;flex-direction:column;gap:10px;flex:1}
+.demo h2{font-size:1.15rem}
+.demo p{margin:0;color:var(--muted);font-size:.86rem}
+.feats{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.feats span{font-size:.7rem;color:var(--body);background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:7px;padding:3px 8px}
+.demo .go{display:inline-flex;align-items:center;gap:8px;margin-top:auto;padding-top:12px;color:var(--accent);font-size:.86rem;font-weight:500}
+.demo .go svg{transition:transform .2s}
+.demo:hover .go svg{transform:translateX(-4px)}
+
+.notes{padding:34px 0 60px}
+.notes .box{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px;display:grid;gap:16px}
+.notes h2{font-size:1.1rem}
+.notes ul{margin:0;padding-inline-start:18px;color:var(--body);font-size:.88rem;display:grid;gap:8px}
+.notes li::marker{color:var(--accent)}
+footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--muted);font-size:.76rem;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
+
+@media(min-width:640px){
+  .list{grid-template-columns:1fr 1fr}
+}
+@media(min-width:960px){
+  .list{grid-template-columns:repeat(3,1fr);gap:20px}
+  header{padding-top:34px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="brand"><span class="mark" aria-hidden="true">ن</span><span>نماذج مواقع<small>أعمال تجريبية قابلة للتخصيص</small></span></div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <span class="eyebrow">ثلاثة نماذج كاملة</span>
+      <h1>مواقع عربية <span>بتشتغل فعلًا</span><br>مش مجرد تصميم</h1>
+      <p>كل نموذج تحت موقع كامل: نصوص عربية مكتوبة للنشاط نفسه، فورم بتحقق من البيانات، وسلة أو حجز بيشتغل على الموبايل. افتح أي واحد من موبايلك وجرّبه.</p>
+      <div class="meta">
+        <span>عربي RTL</span>
+        <span>مناسب لعرض ٣٦٠ بكسل</span>
+        <span>من غير مكتبات خارجية</span>
+        <span>بيانات تجريبية</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="list">
+    <div class="wrap" style="display:contents">
+      <article class="demo">
+        <figure>
+          <img src="https://images.pexels.com/photos/32738698/pexels-photo-32738698.jpeg?auto=compress&cs=tinysrgb&w=800" alt="نموذج موقع مطعم" loading="lazy" decoding="async" width="800" height="500">
+          <span class="tag">مطعم</span>
+        </figure>
+        <div class="body">
+          <h2>مطعم زيتون</h2>
+          <p>موقع مطعم كامل: منيو بأسعار وأقسام، معرض صور، مواعيد عمل، وحجز طاولة بيتأكد ويوريك ملخص الحجز.</p>
+          <div class="feats"><span>منيو بأقسام</span><span>حجز بتحقق</span><span>اتصال وواتساب</span><span>خريطة</span></div>
+          <a class="go" href="restaurant/">افتح النموذج <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg></a>
+        </div>
+      </article>
+
+      <article class="demo">
+        <figure>
+          <img src="https://images.pexels.com/photos/33812025/pexels-photo-33812025.jpeg?auto=compress&cs=tinysrgb&w=800" alt="نموذج موقع عيادة" loading="lazy" decoding="async" width="800" height="500">
+          <span class="tag">عيادة</span>
+        </figure>
+        <div class="body">
+          <h2>عيادة د. سلمى فؤاد</h2>
+          <p>موقع عيادة: تعريف بالطبيبة، قائمة خدمات، جدول مواعيد عمل، وطلب موعد بفورم بيراجع البيانات قبل الإرسال.</p>
+          <div class="feats"><span>خدمات</span><span>جدول مواعيد</span><span>طلب موعد</span><span>زر اتصال</span></div>
+          <a class="go" href="clinic/">افتح النموذج <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg></a>
+        </div>
+      </article>
+
+      <article class="demo">
+        <figure>
+          <img src="https://images.pexels.com/photos/4350058/pexels-photo-4350058.jpeg?auto=compress&cs=tinysrgb&w=800" alt="نموذج متجر" loading="lazy" decoding="async" width="800" height="500">
+          <span class="tag">متجر</span>
+        </figure>
+        <div class="body">
+          <h2>محمصة دار البن</h2>
+          <p>متجر كتالوج: فلتر أقسام بيشتغل، سلة بتتحفظ في المتصفح، إجمالي وشحن بيتحسبوا، وطلب بيتبعت رسالة واتساب جاهزة.</p>
+          <div class="feats"><span>فلتر أقسام</span><span>سلة محفوظة</span><span>حساب الشحن</span><span>طلب واتساب</span></div>
+          <a class="go" href="shop/">افتح النموذج <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 6l-6 6 6 6"/></svg></a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="notes">
+    <div class="wrap">
+      <div class="box">
+        <h2>إيه اللي بيتغير لما يبقى موقعك؟</h2>
+        <ul>
+          <li>الاسم واللوجو والألوان والخطوط بتتحول لهوية نشاطك.</li>
+          <li>النصوص والصور بتتكتب من جديد لنشاطك — مش نصوص جاهزة.</li>
+          <li>المنيو أو الخدمات أو المنتجات بتتبني على بياناتك الحقيقية.</li>
+          <li>الحجز أو الطلب بيوصل على واتساب أو إيميل تحدده أنت.</li>
+          <li>الموقع بيفتح بسرعة على النت الضعيف وبيشتغل على أي موبايل.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap" style="display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;width:100%">
+    <span>ثلاثة نماذج تجريبية — الأسماء والأرقام والأسعار غير حقيقية.</span>
+    <span>صور من Pexels بترخيص يسمح بالاستخدام.</span>
+  </div>
+</footer>
+</body>
+</html>
