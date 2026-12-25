@@ -1,0 +1,594 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مطعم زيتون — مطبخ شرقي على الحطب</title>
+<meta name="description" content="مطعم زيتون: مشاوي على الحطب، مقبلات طازة، وحلويات بيتي. احجز طاولتك أونلاين في دقيقة.">
+<meta name="theme-color" content="#12100e">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#12100e; --panel:#1b1815; --panel2:#221e19; --cream:#f7f0e4; --muted:#c6b9a5;
+  --accent:#e3a23c; --accent-d:#c9832a; --terra:#c25b3a; --line:rgba(247,240,228,.13);
+  --radius:18px; --shadow:0 18px 45px rgba(0,0,0,.45);
+  --font:"Noto Kufi Arabic",system-ui,"Segoe UI",Tahoma,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--cream);font-family:var(--font);font-size:16px;line-height:1.75;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+.wrap{width:100%;max-width:1120px;margin:0 auto;padding:0 18px}
+h1,h2,h3{line-height:1.35;margin:0}
+h2{font-size:clamp(1.45rem,5vw,2.2rem);font-weight:700}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:.78rem;letter-spacing:.5px;color:var(--accent);font-weight:500}
+.eyebrow::before{content:"";width:26px;height:1px;background:var(--accent);display:block}
+.lead{color:var(--muted);margin:.6rem 0 0;font-size:.98rem}
+section{padding:64px 0;scroll-margin-top:74px}
+.sec-head{display:flex;flex-direction:column;gap:6px;margin-bottom:26px}
+
+/* header */
+.top{position:sticky;top:0;z-index:40;background:rgba(18,16,14,.86);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:12px;height:62px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.06rem}
+.brand .mark{width:34px;height:34px;border-radius:11px;background:linear-gradient(140deg,var(--accent),var(--terra));display:grid;place-items:center;color:#1a1408;font-size:1rem}
+.brand small{display:block;font-size:.62rem;color:var(--muted);font-weight:400;letter-spacing:.4px}
+nav.main{display:none;gap:22px;font-size:.9rem;color:var(--muted)}
+nav.main a:hover{color:var(--cream)}
+.top .spacer{flex:1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;padding:12px 18px;font-weight:500;font-size:.92rem;border:1px solid transparent;cursor:pointer;transition:transform .18s ease,background .18s ease,border-color .18s ease}
+.btn:hover{transform:translateY(-1px)}
+.btn-primary{background:var(--accent);color:#1a1408;font-weight:700}
+.btn-primary:hover{background:#f0b352}
+.btn-ghost{border-color:var(--line);color:var(--cream);background:rgba(255,255,255,.03)}
+.btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
+.btn-wa{background:#1f8a54;color:#fff}
+.btn-wa:hover{background:#23a063}
+.btn-sm{padding:9px 14px;font-size:.85rem;border-radius:10px}
+.call-btn{display:none}
+
+/* hero */
+.hero{position:relative;min-height:min(88vh,720px);display:flex;align-items:flex-end;padding:0;overflow:hidden}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.95)}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,16,14,.55) 0%,rgba(18,16,14,.35) 35%,rgba(18,16,14,.94) 88%)}
+.hero .wrap{position:relative;z-index:2;padding-bottom:38px;padding-top:110px}
+.hero h1{font-size:clamp(2rem,8.5vw,3.5rem);font-weight:700;margin:10px 0 0}
+.hero h1 span{color:var(--accent)}
+.hero p{color:#e8dfd0;max-width:34ch;margin:12px 0 0;font-size:1rem}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.chip{font-size:.76rem;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:#e6ddcd}
+
+/* value strip */
+.values{background:var(--panel);border-block:1px solid var(--line);padding:26px 0}
+.values .grid{display:grid;grid-template-columns:1fr;gap:18px}
+.value{display:flex;gap:12px;align-items:flex-start}
+.value svg{flex:none;width:34px;height:34px;padding:7px;border-radius:10px;background:rgba(227,162,60,.12);color:var(--accent)}
+.value b{display:block;font-size:.95rem}
+.value span{color:var(--muted);font-size:.84rem}
+
+/* menu */
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:22px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;border:1px solid var(--line);background:transparent;color:var(--muted);padding:9px 16px;border-radius:999px;font-size:.86rem;cursor:pointer;transition:.18s}
+.tab:hover{color:var(--cream);border-color:var(--accent)}
+.tab[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:#1a1408;font-weight:700}
+.menu-grid{display:grid;grid-template-columns:1fr;gap:26px}
+.menu-panel{display:none}
+.menu-panel.is-active{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.dish{display:grid;grid-template-columns:1fr auto;gap:4px 14px;padding:15px 0;border-bottom:1px dashed var(--line)}
+.dish:last-child{border-bottom:0}
+.dish h3{font-size:1rem;font-weight:500}
+.dish p{margin:2px 0 0;color:var(--muted);font-size:.82rem;grid-column:1/-1}
+.dish .price{color:var(--accent);font-weight:700;font-size:.98rem;white-space:nowrap}
+.dish .price small{font-weight:400;color:var(--muted);font-size:.68rem;margin-inline-start:2px}
+.badge{display:inline-block;font-size:.66rem;padding:2px 8px;border-radius:999px;background:rgba(194,91,58,.16);color:#e79b7d;margin-inline-start:6px;vertical-align:middle}
+
+/* gallery */
+.gal{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.gal a{position:relative;overflow:hidden;border-radius:14px;aspect-ratio:1/1;background:var(--panel2)}
+.gal a:first-child{grid-column:1/-1;aspect-ratio:16/10}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
+.gal a:hover img{transform:scale(1.06)}
+.gal span{position:absolute;inset:auto 0 0 0;padding:22px 12px 10px;font-size:.78rem;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.75))}
+
+/* hours + booking */
+.split{display:grid;grid-template-columns:1fr;gap:26px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.hours{width:100%;border-collapse:collapse;font-size:.9rem}
+.hours th,.hours td{text-align:start;padding:11px 4px;border-bottom:1px solid var(--line)}
+.hours th{font-weight:500;color:var(--cream)}
+.hours td{color:var(--muted);text-align:end}
+.hours tr.today th,.hours tr.today td{color:var(--accent)}
+.hours tr:last-child th,.hours tr:last-child td{border-bottom:0}
+.hours .open{color:#7fd0a1}
+.hours .closed{color:#e08b74}
+.note{margin-top:14px;font-size:.8rem;color:var(--muted);display:flex;gap:8px}
+form{display:grid;gap:14px}
+.field{display:grid;gap:6px}
+label{font-size:.84rem;color:#e6ddcd}
+input,select,textarea{width:100%;background:#100e0c;border:1px solid var(--line);color:var(--cream);border-radius:11px;padding:12px 13px;font-family:inherit;font-size:.95rem;transition:border-color .18s}
+input:focus,select:focus,textarea:focus{border-color:var(--accent);outline:none}
+input::placeholder,textarea::placeholder{color:#7d7364}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.err{color:#ef9a83;font-size:.76rem;min-height:0;display:none}
+.field.invalid input,.field.invalid select{border-color:#c4583c}
+.field.invalid .err{display:block}
+.form-foot{display:flex;flex-direction:column;gap:10px;margin-top:4px}
+.form-foot small{color:var(--muted);font-size:.76rem;text-align:center}
+.ok{display:none;text-align:center;padding:14px 6px}
+.ok.show{display:block;animation:fade .3s ease}
+.ok .tick{width:56px;height:56px;border-radius:50%;background:rgba(127,208,161,.14);color:#7fd0a1;display:grid;place-items:center;margin:0 auto 12px}
+.ok h3{font-size:1.1rem;margin-bottom:6px}
+.ok p{color:var(--muted);font-size:.88rem;margin:0}
+.ok ul{list-style:none;padding:14px;margin:14px 0;background:#100e0c;border-radius:12px;text-align:start;font-size:.86rem;display:grid;gap:7px}
+.ok li{display:flex;justify-content:space-between;gap:10px;color:var(--muted)}
+.ok li b{color:var(--cream);font-weight:500}
+
+/* map */
+.map{position:relative;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);background:#141b18;min-height:230px;display:grid;place-items:center;isolation:isolate}
+.map svg{position:absolute;inset:0;width:100%;height:100%;opacity:.55}
+.map .pin{position:relative;z-index:2;text-align:center;display:grid;gap:10px;justify-items:center;padding:20px}
+.map .dot{width:46px;height:46px;border-radius:50%;background:var(--terra);display:grid;place-items:center;color:#fff;box-shadow:0 0 0 10px rgba(194,91,58,.18)}
+.map .pin b{font-size:.92rem}
+.map .pin span{font-size:.78rem;color:var(--muted)}
+
+/* footer */
+footer{background:#0d0b0a;border-top:1px solid var(--line);padding:38px 0 96px}
+.fgrid{display:grid;grid-template-columns:1fr;gap:24px}
+footer h4{margin:0 0 10px;font-size:.92rem}
+footer p,footer a{color:var(--muted);font-size:.85rem;margin:0}
+footer ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+footer a:hover{color:var(--accent)}
+.social{display:flex;gap:10px;margin-top:6px}
+.social a{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);display:grid;place-items:center;color:var(--muted)}
+.social a:hover{color:var(--accent);border-color:var(--accent)}
+.copy{margin-top:26px;padding-top:16px;border-top:1px solid var(--line);color:#7d7364;font-size:.74rem;display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between}
+
+/* mobile action bar */
+.bar{position:fixed;inset:auto 0 0 0;z-index:50;display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border-top:1px solid var(--line)}
+.bar a{background:#15120f;padding:12px 4px;text-align:center;font-size:.76rem;display:grid;gap:3px;justify-items:center;color:var(--cream)}
+.bar a svg{width:19px;height:19px}
+.bar a.primary{background:var(--accent);color:#1a1408;font-weight:700}
+.bar a:active{opacity:.8}
+
+@media(min-width:560px){
+  .values .grid{grid-template-columns:repeat(3,1fr)}
+  .gal{grid-template-columns:repeat(3,1fr)}
+  .gal a:first-child{grid-column:span 2;aspect-ratio:16/11}
+  .menu-grid{grid-template-columns:1fr 1fr;column-gap:34px}
+  .form-foot{flex-direction:row;align-items:center;justify-content:space-between}
+  .fgrid{grid-template-columns:1.4fr 1fr 1fr}
+}
+@media(min-width:900px){
+  nav.main{display:flex}
+  .call-btn{display:inline-flex}
+  section{padding:84px 0}
+  .hero .wrap{padding-bottom:64px}
+  .split{grid-template-columns:1fr 1.15fr;gap:34px;align-items:start}
+  .bar{display:none}
+  footer{padding-bottom:38px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="مطعم زيتون — الرئيسية">
+      <span class="mark" aria-hidden="true">ز</span>
+      <span>زيتون<small>مطبخ شرقي على الحطب</small></span>
+    </a>
+    <div class="spacer"></div>
+    <nav class="main" aria-label="التنقل الرئيسي">
+      <a href="#menu">المنيو</a>
+      <a href="#gallery">المعرض</a>
+      <a href="#hours">المواعيد</a>
+      <a href="#book">الحجز</a>
+      <a href="#find">مكاننا</a>
+    </nav>
+    <a class="btn btn-ghost btn-sm call-btn" href="tel:+201000000000" aria-label="اتصل بالمطعم">اتصل بينا</a>
+    <a class="btn btn-primary btn-sm" href="#book">احجز طاولة</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" aria-label="مطعم زيتون">
+    <img src="https://images.pexels.com/photos/32738698/pexels-photo-32738698.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="طاولة مجهزة في مطعم زيتون بإضاءة دافية" fetchpriority="high" decoding="async">
+    <div class="wrap">
+      <span class="eyebrow">مفتوح كل يوم</span>
+      <h1>مشاوي على الحطب<br><span>وطعم البيت</span></h1>
+      <p>من أول المقبلات لحد آخر لقمة حلويات، كل حاجة بتتعمل في اليوم نفسه. احجز طاولتك قبل ما تيجي، وانتظرك.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#book">احجز طاولة</a>
+        <a class="btn btn-ghost" href="#menu">شوف المنيو والأسعار</a>
+      </div>
+      <div class="chips">
+        <span class="chip">جلسات عائلية</span>
+        <span class="chip">قسم منفصل للعائلات</span>
+        <span class="chip">توصيل الطلبات</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="values">
+    <div class="wrap grid">
+      <div class="value">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3v18M5 8c0 4 3 6 7 6M19 8c0 4-3 6-7 6"/></svg>
+        <div><b>على الحطب فعلًا</b><span>مشاوي على الفحم الطبيعي، من غير شواية كهربا.</span></div>
+      </div>
+      <div class="value">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h16M4 7h10M4 17h7"/></svg>
+        <div><b>مقبلات طازة كل يوم</b><span>بتتعمل الصبح، ومفيش حاجة بتتحفظ للتانى.</span></div>
+      </div>
+      <div class="value">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg>
+        <div><b>خدمة سريعة</b><span>الطلب على الطاولة في أقل من ١٥ دقيقة.</span></div>
+      </div>
+    </div>
+  </div>
+
+  <section id="menu">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">المنيو</span>
+        <h2>كل حاجة على الطاولة</h2>
+        <p class="lead">الأسعار بالجنيه، وتشمل الضريبة. أي طبق تقدر تطلب منه حجم أكبر بـ ٣٥٪ زيادة.</p>
+      </div>
+
+      <div class="tabs" role="tablist" aria-label="أقسام المنيو">
+        <button class="tab" role="tab" aria-selected="true" aria-controls="p-mez" id="t-mez">مقبلات</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="p-grill" id="t-grill">مشاوي</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="p-main" id="t-main">أطباق رئيسية</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="p-sweet" id="t-sweet">حلويات</button>
+        <button class="tab" role="tab" aria-selected="false" aria-controls="p-drink" id="t-drink">مشروبات</button>
+      </div>
+
+      <div class="menu-grid">
+        <div class="menu-panel is-active" id="p-mez" role="tabpanel" aria-labelledby="t-mez">
+          <div class="dish"><h3>حمص بالطحينة</h3><span class="price">65<small>ج.م</small></span><p>حمص مخفوق بالليمون وزيت الزيتون البكر</p></div>
+          <div class="dish"><h3>بابا غنوج</h3><span class="price">70<small>ج.م</small></span><p>باذنجان مشوي على الفحم مع طحينة وثوم</p></div>
+          <div class="dish"><h3>ورق عنب</h3><span class="price">85<small>ج.م</small></span><p>١٠ قطع محشية أرز وخضار، بتتقدّم باردة</p></div>
+          <div class="dish"><h3>مقبلات مشكّلة <span class="badge">للمشاركة</span></h3><span class="price">175<small>ج.م</small></span><p>٥ أطباق صغيرة مع عيش بلدي طازة</p></div>
+          <div class="dish"><h3>سلطة فتوش</h3><span class="price">60<small>ج.م</small></span><p>خضار مقطّعة مع سمّاق وعيش محمّص</p></div>
+        </div>
+        <div class="menu-panel" id="p-grill" role="tabpanel" aria-labelledby="t-grill">
+          <div class="dish"><h3>كباب لحم <span class="badge">الأكثر طلبًا</span></h3><span class="price">240<small>ج.م</small></span><p>لحم بلدي مفروم على الفحم مع أرز أو عيش</p></div>
+          <div class="dish"><h3>شيش طاووق</h3><span class="price">195<small>ج.م</small></span><p>صدور فراخ متبّلة ١٢ ساعة، مع صوص ثوم</p></div>
+          <div class="dish"><h3>ريش ضاني</h3><span class="price">320<small>ج.م</small></span><p>٤ قطع مشوية على الحطب مع خضار سوتيه</p></div>
+          <div class="dish"><h3>مشاوي مشكّلة لشخصين</h3><span class="price">520<small>ج.م</small></span><p>كباب + شيش + ريش + طرب، مع ٢ طبق جانبي</p></div>
+        </div>
+        <div class="menu-panel" id="p-main" role="tabpanel" aria-labelledby="t-main">
+          <div class="dish"><h3>فتة لحمة</h3><span class="price">215<small>ج.م</small></span><p>عيش محمّص، أرز، لحمة مسلوقة وصوص طحينة</p></div>
+          <div class="dish"><h3>كشري بالخلطة</h3><span class="price">95<small>ج.م</small></span><p>أرز وعدس ومكرونة مع صوص طماطم وداكّة</p></div>
+          <div class="dish"><h3>ملوخية بالفراخ</h3><span class="price">160<small>ج.م</small></span><p>ملوخية خضرا مع نصف فرخة وأرز مصري</p></div>
+          <div class="dish"><h3>طاجن بطاطس باللحمة</h3><span class="price">185<small>ج.م</small></span><p>في طاجن الفخار، طالعة من الفرن على طول</p></div>
+        </div>
+        <div class="menu-panel" id="p-sweet" role="tabpanel" aria-labelledby="t-sweet">
+          <div class="dish"><h3>أم علي</h3><span class="price">80<small>ج.م</small></span><p>بالقشطة والمكسرات، تتطلب قبلها بـ ١٥ دقيقة</p></div>
+          <div class="dish"><h3>كنافة بالقشطة</h3><span class="price">90<small>ج.م</small></span><p>طازة من الفرن مع شربات خفيف</p></div>
+          <div class="dish"><h3>مهلبية بالفستق</h3><span class="price">55<small>ج.م</small></span><p>حلوى باردة خفيفة بعد الأكل</p></div>
+        </div>
+        <div class="menu-panel" id="p-drink" role="tabpanel" aria-labelledby="t-drink">
+          <div class="dish"><h3>شاي بالنعناع</h3><span class="price">25<small>ج.م</small></span><p>براد صغير يكفي ٢ كوباية</p></div>
+          <div class="dish"><h3>عصير مانجو طبيعي</h3><span class="price">45<small>ج.م</small></span><p>موسمي — بيتغير حسب المتوفر</p></div>
+          <div class="dish"><h3>تمر هندي</h3><span class="price">35<small>ج.م</small></span><p>مثلج، تحضير البيت</p></div>
+          <div class="dish"><h3>قهوة تركي</h3><span class="price">30<small>ج.م</small></span><p>سادة أو مظبوطة أو زيادة</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="gallery">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">المعرض</span>
+        <h2>من جوّا المطعم</h2>
+      </div>
+      <div class="gal">
+        <a href="#gallery"><img src="https://images.pexels.com/photos/31151727/pexels-photo-31151727.jpeg?auto=compress&cs=tinysrgb&w=900" alt="طبق مشاوي شرقية مع خضار" loading="lazy" decoding="async" width="900" height="600"><span>المشاوي المشكّلة</span></a>
+        <a href="#gallery"><img src="https://images.pexels.com/photos/29253330/pexels-photo-29253330.jpeg?auto=compress&cs=tinysrgb&w=600" alt="طبق مقبلات بالحمص" loading="lazy" decoding="async" width="600" height="600"><span>المقبلات</span></a>
+        <a href="#gallery"><img src="https://images.pexels.com/photos/37115573/pexels-photo-37115573.jpeg?auto=compress&cs=tinysrgb&w=600" alt="طاولة بإضاءة دافية" loading="lazy" decoding="async" width="600" height="600"><span>الصالة</span></a>
+        <a href="#gallery"><img src="https://images.pexels.com/photos/31819814/pexels-photo-31819814.jpeg?auto=compress&cs=tinysrgb&w=600" alt="سفرة مليانة أطباق شرقية" loading="lazy" decoding="async" width="600" height="600"><span>سفرة العيلة</span></a>
+        <a href="#gallery"><img src="https://images.pexels.com/photos/17794709/pexels-photo-17794709.jpeg?auto=compress&cs=tinysrgb&w=600" alt="طبق لحم مشوي مع أرز" loading="lazy" decoding="async" width="600" height="600"><span>أطباق اللحمة</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="hours">
+    <div class="wrap">
+      <div class="split">
+        <div class="card">
+          <span class="eyebrow">المواعيد</span>
+          <h2 style="font-size:1.3rem;margin:8px 0 14px">بنفتح إمتى؟</h2>
+          <table class="hours">
+            <caption class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">مواعيد العمل</caption>
+            <tbody id="hoursBody">
+              <tr data-day="6"><th>السبت</th><td class="open">١ ظهرًا — ٢ بعد منتصف الليل</td></tr>
+              <tr data-day="0"><th>الأحد</th><td class="open">١ ظهرًا — ٢ بعد منتصف الليل</td></tr>
+              <tr data-day="1"><th>الاثنين</th><td class="open">١ ظهرًا — ٢ بعد منتصف الليل</td></tr>
+              <tr data-day="2"><th>الثلاثاء</th><td class="open">١ ظهرًا — ٢ بعد منتصف الليل</td></tr>
+              <tr data-day="3"><th>الأربعاء</th><td class="open">١ ظهرًا — ٢ بعد منتصف الليل</td></tr>
+              <tr data-day="4"><th>الخميس</th><td class="open">١ ظهرًا — ٣ بعد منتصف الليل</td></tr>
+              <tr data-day="5"><th>الجمعة</th><td class="open">٢ عصرًا — ٣ بعد منتصف الليل</td></tr>
+            </tbody>
+          </table>
+          <p class="note">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" style="flex:none;margin-top:5px"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg>
+            <span>آخر أوردر قبل الغلق بساعة. الجمعة والسبت الحجز المسبق مهم لأن المكان بيتملي.</span>
+          </p>
+        </div>
+
+        <div class="card" id="book">
+          <span class="eyebrow">حجز طاولة</span>
+          <h2 style="font-size:1.3rem;margin:8px 0 6px">احجز في دقيقة</h2>
+          <p class="lead" style="margin-bottom:18px">اكتب بياناتك وهنأكدلك الحجز على الواتساب. الحجز بيتم من ٢ لـ ١٢ فرد.</p>
+
+          <form id="bookForm" novalidate>
+            <div class="field">
+              <label for="bName">الاسم</label>
+              <input id="bName" name="name" type="text" autocomplete="name" placeholder="اسمك الكامل" aria-describedby="eName">
+              <span class="err" id="eName" role="alert">اكتب اسمك (٣ حروف على الأقل)</span>
+            </div>
+            <div class="row2">
+              <div class="field">
+                <label for="bPhone">رقم الموبايل</label>
+                <input id="bPhone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx" aria-describedby="ePhone">
+                <span class="err" id="ePhone" role="alert">رقم غير صحيح — ١١ رقم يبدأ بـ 01</span>
+              </div>
+              <div class="field">
+                <label for="bGuests">عدد الأفراد</label>
+                <select id="bGuests" name="guests" aria-describedby="eGuests">
+                  <option value="">اختار</option>
+                  <option>2</option><option>3</option><option>4</option><option>5</option>
+                  <option>6</option><option>7</option><option>8</option><option>10</option><option>12</option>
+                </select>
+                <span class="err" id="eGuests" role="alert">اختار عدد الأفراد</span>
+              </div>
+            </div>
+            <div class="row2">
+              <div class="field">
+                <label for="bDate">التاريخ</label>
+                <input id="bDate" name="date" type="date" aria-describedby="eDate">
+                <span class="err" id="eDate" role="alert">اختار تاريخ من النهارده أو بعده</span>
+              </div>
+              <div class="field">
+                <label for="bTime">الوقت</label>
+                <select id="bTime" name="time" aria-describedby="eTime">
+                  <option value="">اختار</option>
+                  <option>1:00 م</option><option>2:00 م</option><option>3:00 م</option><option>4:00 م</option>
+                  <option>5:00 م</option><option>6:00 م</option><option>7:00 م</option><option>8:00 م</option>
+                  <option>9:00 م</option><option>10:00 م</option><option>11:00 م</option>
+                </select>
+                <span class="err" id="eTime" role="alert">اختار وقت الحجز</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="bNote">ملاحظات <span style="color:#8d8272">(اختياري)</span></label>
+              <textarea id="bNote" name="note" rows="2" placeholder="مناسبة خاصة، كرسي أطفال، طاولة في الركن الهادئ…"></textarea>
+            </div>
+            <div class="form-foot">
+              <button class="btn btn-primary" type="submit">تأكيد الحجز</button>
+              <small>الحجز مؤكد بعد رسالة التأكيد على الواتساب.</small>
+            </div>
+          </form>
+
+          <div class="ok" id="bookOk" role="status" aria-live="polite">
+            <div class="tick"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5"/></svg></div>
+            <h3>وصلنا طلب الحجز</h3>
+            <p>هنتواصل معاك على نفس الرقم لتأكيد الطاولة.</p>
+            <ul id="bookSummary"></ul>
+            <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+              <a class="btn btn-wa" id="okWa" href="https://wa.me/201000000000" target="_blank" rel="noopener">ابعت الحجز واتساب</a>
+              <button class="btn btn-ghost" type="button" id="bookAgain">حجز تاني</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="find">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">مكاننا</span>
+        <h2>تعالى في أي وقت</h2>
+        <p class="lead">الموقع على الخريطة تحت. لو محتاج توصّل، كلمنا وابعتلنا العنوان.</p>
+      </div>
+      <div class="map" role="img" aria-label="خريطة توضيحية لموقع المطعم">
+        <svg viewBox="0 0 600 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <rect width="600" height="260" fill="#141b18"/>
+          <g stroke="#2a3833" stroke-width="10" fill="none">
+            <path d="M-20 70H620M-20 190H620M120 -20V280M420 -20V280"/>
+          </g>
+          <g stroke="#1f2a26" stroke-width="4" fill="none">
+            <path d="M-20 130H620M270 -20V280M520 -20V280"/>
+          </g>
+        </svg>
+        <div class="pin">
+          <span class="dot"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 21s7-6.1 7-11a7 7 0 10-14 0c0 4.9 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg></span>
+          <b>مطعم زيتون</b>
+          <span>استبدل الخريطة دي بكود خريطة جوجل بتاعك</span>
+          <a class="btn btn-ghost btn-sm" href="https://www.google.com/maps" target="_blank" rel="noopener">افتح في خرائط جوجل</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <a class="brand" href="#top"><span class="mark" aria-hidden="true">ز</span><span>زيتون<small>مطبخ شرقي على الحطب</small></span></a>
+        <p style="margin-top:12px;max-width:34ch">مشاوي على الحطب ومقبلات طازة كل يوم. المكان بيتسع ٨٠ فرد وقسم عائلات منفصل.</p>
+        <div class="social">
+          <a href="#top" aria-label="فيسبوك"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7h2.4l.4-2.9h-2.8V9.3c0-.8.2-1.4 1.4-1.4h1.5V5.3c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.1H8v2.9h2.5V21h3z"/></svg></a>
+          <a href="#top" aria-label="انستجرام"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r="1" fill="currentColor" stroke="none"/></svg></a>
+          <a href="https://wa.me/201000000000" aria-label="واتساب"><svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3a9 9 0 00-7.7 13.6L3 21l4.5-1.2A9 9 0 1012 3zm0 2a7 7 0 013.6 13 7 7 0 01-3.6 1 7 7 0 01-3.6-1l-.4-.2-2.3.6.6-2.2-.2-.4A7 7 0 0112 5zm-2.6 3.4c-.2 0-.5.1-.7.4-.3.3-.9.9-.9 2s.8 2.3 1 2.5c.1.2 1.6 2.6 4 3.5 1.9.7 2.3.6 2.7.6.5 0 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2 0-.1-.2-.2-.5-.3l-1.6-.8c-.2-.1-.4-.1-.6.1l-.7.9c-.1.2-.3.2-.5.1a6.6 6.6 0 01-2-1.2 7 7 0 01-1.3-1.7c-.1-.2 0-.4.1-.5l.5-.6c.1-.2.2-.3.3-.5 0-.2 0-.3-.1-.5l-.7-1.6c-.1-.4-.3-.4-.5-.4h-.5z"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <h4>تواصل</h4>
+        <ul>
+          <li><a href="tel:+201000000000">اتصال: 010 0000 0000</a></li>
+          <li><a href="https://wa.me/201000000000">واتساب: 010 0000 0000</a></li>
+          <li><a href="mailto:hello@example.com">hello@example.com</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>روابط</h4>
+        <ul>
+          <li><a href="#menu">المنيو</a></li>
+          <li><a href="#book">حجز طاولة</a></li>
+          <li><a href="#hours">المواعيد</a></li>
+          <li><a href="#find">مكاننا</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copy">
+      <span>© ٢٠٢٦ مطعم زيتون. كل الحقوق محفوظة.</span>
+      <span>نموذج توضيحي — الاسم والأرقام والأسعار غير حقيقية.</span>
+    </div>
+  </div>
+</footer>
+
+<nav class="bar" aria-label="إجراءات سريعة">
+  <a href="tel:+201000000000">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 4h3l2 5-2 1.5a12 12 0 005.5 5.5L15 14l5 2v3a2 2 0 01-2.2 2A16 16 0 013 6.2A2 2 0 015 4z"/></svg>
+    اتصل
+  </a>
+  <a href="https://wa.me/201000000000" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3a9 9 0 00-7.7 13.6L3 21l4.5-1.2A9 9 0 1012 3zm0 2a7 7 0 013.6 13 7 7 0 01-3.6 1 7 7 0 01-3.6-1l-.4-.2-2.3.6.6-2.2-.2-.4A7 7 0 0112 5z"/></svg>
+    واتساب
+  </a>
+  <a class="primary" href="#book">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg>
+    احجز
+  </a>
+</nav>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ---- menu tabs ---- */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+  var panels = Array.prototype.slice.call(document.querySelectorAll('.menu-panel'));
+  function selectTab(tab){
+    tabs.forEach(function(t){ t.setAttribute('aria-selected', t === tab ? 'true' : 'false'); });
+    panels.forEach(function(p){ p.classList.toggle('is-active', p.id === tab.getAttribute('aria-controls')); });
+  }
+  tabs.forEach(function(tab, i){
+    tab.addEventListener('click', function(){ selectTab(tab); });
+    tab.addEventListener('keydown', function(e){
+      var next = e.key === 'ArrowLeft' ? i + 1 : e.key === 'ArrowRight' ? i - 1 : -1;
+      if (next >= 0 && next < tabs.length){ e.preventDefault(); tabs[next].focus(); selectTab(tabs[next]); }
+    });
+  });
+
+  /* ---- highlight today ---- */
+  var today = new Date().getDay();
+  var row = document.querySelector('#hoursBody tr[data-day="' + today + '"]');
+  if (row){
+    row.classList.add('today');
+    var th = row.querySelector('th');
+    th.innerHTML = th.textContent + ' <span style="font-size:.7rem">(النهارده)</span>';
+  }
+
+  /* ---- min date = today ---- */
+  var dateEl = document.getElementById('bDate');
+  var pad = function(n){ return n < 10 ? '0' + n : '' + n; };
+  var now = new Date();
+  var todayStr = now.getFullYear() + '-' + pad(now.getMonth() + 1) + '-' + pad(now.getDate());
+  dateEl.min = todayStr;
+
+  /* ---- validation ---- */
+  var form = document.getElementById('bookForm');
+  var ok = document.getElementById('bookOk');
+  var summary = document.getElementById('bookSummary');
+
+  function fieldOf(el){ return el.closest('.field'); }
+  function mark(el, good){ fieldOf(el).classList.toggle('invalid', !good); return good; }
+
+  var checks = {
+    name: function(v){ return v.trim().length >= 3; },
+    phone: function(v){ var d = v.replace(/\D/g, ''); return d.length >= 10 && d.length <= 13; },
+    guests: function(v){ return v !== ''; },
+    date: function(v){ return v !== '' && v >= todayStr; },
+    time: function(v){ return v !== ''; }
+  };
+
+  Object.keys(checks).forEach(function(k){
+    var el = form.elements[k];
+    el.addEventListener('input', function(){ if (fieldOf(el).classList.contains('invalid')) mark(el, checks[k](el.value)); });
+    el.addEventListener('change', function(){ if (fieldOf(el).classList.contains('invalid')) mark(el, checks[k](el.value)); });
+  });
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var bad = null;
+    Object.keys(checks).forEach(function(k){
+      var el = form.elements[k];
+      if (!mark(el, checks[k](el.value)) && !bad) bad = el;
+    });
+    if (bad){ bad.focus(); return; }
+
+    var d = new Date(form.elements.date.value + 'T00:00:00');
+    var dateTxt = d.toLocaleDateString('ar-EG', { weekday: 'long', day: 'numeric', month: 'long' });
+    var data = {
+      name: form.elements.name.value.trim(),
+      phone: form.elements.phone.value.trim(),
+      guests: form.elements.guests.value,
+      date: dateTxt,
+      time: form.elements.time.value,
+      note: form.elements.note.value.trim()
+    };
+
+    summary.innerHTML = '';
+    [['الاسم', data.name], ['الموبايل', data.phone], ['الأفراد', data.guests + ' أفراد'],
+     ['التاريخ', data.date], ['الوقت', data.time]].concat(data.note ? [['ملاحظات', data.note]] : [])
+      .forEach(function(pair){
+        var li = document.createElement('li');
+        var b = document.createElement('b');
+        b.textContent = pair[1];
+        li.appendChild(document.createTextNode(pair[0]));
+        li.appendChild(b);
+        summary.appendChild(li);
+      });
+
+    var msg = 'حجز طاولة في مطعم زيتون\nالاسم: ' + data.name + '\nالموبايل: ' + data.phone +
+      '\nالأفراد: ' + data.guests + '\nالتاريخ: ' + data.date + '\nالوقت: ' + data.time +
+      (data.note ? '\nملاحظات: ' + data.note : '');
+    document.getElementById('okWa').href = 'https://wa.me/201000000000?text=' + encodeURIComponent(msg);
+
+    form.style.display = 'none';
+    ok.classList.add('show');
+    ok.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+
+  document.getElementById('bookAgain').addEventListener('click', function(){
+    form.reset();
+    Array.prototype.forEach.call(form.querySelectorAll('.field'), function(f){ f.classList.remove('invalid'); });
+    ok.classList.remove('show');
+    form.style.display = '';
+    form.elements.name.focus();
+  });
+
+  /* ---- whatsapp links with a prefilled line ---- */
+  var waText = encodeURIComponent('مرحبا، عايز أستفسر عن الحجز في مطعم زيتون');
+  Array.prototype.forEach.call(document.querySelectorAll('a[href^="https://wa.me/201000000000"]'), function(a){
+    if (a.id === 'okWa') return;
+    a.href = 'https://wa.me/201000000000?text=' + waText;
+  });
+})();
+</script>
+</body>
+</html>
